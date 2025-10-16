@@ -1,4 +1,7 @@
 import '../css/app.css';
+import 'element-plus/dist/index.css';
+import ElementPlus from 'element-plus';
+import axios from 'axios';
 
 import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
@@ -16,14 +19,19 @@ createInertiaApp({
             import.meta.glob<DefineComponent>('./pages/**/*.vue'),
         ),
     setup({ el, App, props, plugin }) {
-        createApp({ render: () => h(App, props) })
-            .use(plugin)
-            .mount(el);
+        const vueApp = createApp({ render: () => h(App, props) });
+
+        vueApp.use(plugin);
+
+        vueApp.use(ElementPlus);
+
+        vueApp.config.globalProperties.$axios = axios;
+
+        vueApp.mount(el);
     },
     progress: {
         color: '#4B5563',
     },
 });
 
-// This will set light / dark mode on page load...
 initializeTheme();
